@@ -27,10 +27,5 @@
 
 ## Сборка
 
-Открой папку `MathKids` в Android Studio и запусти приложение.
+Открыть папку `MathKids` в Android Studio и запусти приложение.
 
-Для сборки из терминала на этой машине:
-
-```bash
-JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ./gradlew :app:assembleDebug
-```
