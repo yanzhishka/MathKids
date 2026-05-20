@@ -25,7 +25,7 @@ object AdvancedProblemGenerator {
             answer = answer,
             options = optionsFor(answer),
             story = "Степень показывает, сколько раз число умножается само на себя.",
-            hint = "$base^$power значит умножить $base само на себя $power раза."
+            hint = "Начни с основания и умножай его само на себя столько раз, сколько указано сверху."
         )
     }
 
@@ -38,7 +38,7 @@ object AdvancedProblemGenerator {
             answer = answer,
             options = optionsFor(answer),
             story = "Корень ищет число, которое при умножении на себя даёт исходное число.",
-            hint = "Найди число, у которого $answer × $answer = $value."
+            hint = "Проверь варианты: какое число при умножении на само себя даёт число под корнем?"
         )
     }
 
