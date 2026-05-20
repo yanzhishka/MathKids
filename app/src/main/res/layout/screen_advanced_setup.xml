@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/screen_top_padding_centered"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/screen_bottom_padding_centered">
+
+        <Button
+            android:id="@+id/backButton"
+            style="@style/MathKidsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_button_soft"
+            android:text="← Назад"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Сложные задания"
+            android:textColor="@color/ink"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Короткие примеры для детей постарше"
+            android:textColor="@color/muted_ink"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/advancedAllButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_button_lavender"
+            android:text="Все сложные темы" />
+
+        <Button
+            android:id="@+id/powersButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_yellow"
+            android:text="Степени" />
+
+        <Button
+            android:id="@+id/rootsButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_green"
+            android:text="Корни" />
+
+        <Button
+            android:id="@+id/logarithmsButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_blue"
+            android:text="Логарифмы" />
+
+        <Button
+            android:id="@+id/trigonometryButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_rose"
+            android:text="Тригонометрия" />
+    </LinearLayout>
+</ScrollView>

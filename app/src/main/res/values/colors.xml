@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F4FBF7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#263238</color>
+    <color name="muted_ink">#607D8B</color>
+    <color name="mint">#B8E6D2</color>
+    <color name="sky">#BBDDF6</color>
+    <color name="lemon">#FFE7A7</color>
+    <color name="rose">#F9C8D6</color>
+    <color name="peach">#FFD0B5</color>
+    <color name="lavender">#D8CBFF</color>
+    <color name="green">#70C97D</color>
+    <color name="red">#F27D7D</color>
+    <color name="blue">#5FA8E8</color>
+    <color name="shadow">#22000000</color>
+    <color name="card_stroke">#DCEDE7</color>
+    <color name="chip">#EAF7F1</color>
+    <color name="soft_button">#EEF6FA</color>
+    <color name="soft_button_stroke">#D3E4EB</color>
+    <color name="answer_pressed">#E9F5FF</color>
+    <color name="answer_stroke">#D5E6F2</color>
+    <color name="answer_correct_bg">#D9F7DF</color>
+    <color name="answer_wrong_bg">#FFE3E3</color>
+    <color name="feedback_correct">#E3F9E8</color>
+    <color name="feedback_wrong">#FFEAEA</color>
+    <color name="badge_unlocked">#FFF3C7</color>
+    <color name="badge_unlocked_stroke">#E7C76A</color>
+    <color name="badge_locked">#EEF2F4</color>
+    <color name="badge_locked_stroke">#D6E0E5</color>
+    <color name="avatar_stroke">#E7C76A</color>
+</resources>

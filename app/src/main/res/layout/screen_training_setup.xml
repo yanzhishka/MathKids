@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/screen_top_padding_centered"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/screen_bottom_padding_centered">
+
+        <Button
+            android:id="@+id/backButton"
+            style="@style/MathKidsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_button_soft"
+            android:text="← Назад"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Тренировка"
+            android:textColor="@color/ink"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Выбери тему и решай случайные задания"
+            android:textColor="@color/muted_ink"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Сложность"
+                android:textColor="@color/ink"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/difficultyDescriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/muted_ink"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/difficultyEasyButton"
+                    style="@style/MathKidsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="62dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_selected"
+                    android:maxLines="1"
+                    android:text="Легко"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/difficultyMediumButton"
+                    style="@style/MathKidsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="62dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_soft"
+                    android:maxLines="1"
+                    android:text="Средне"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/difficultyHardButton"
+                    style="@style/MathKidsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="62dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_soft"
+                    android:maxLines="1"
+                    android:text="Смело"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/trainingAllButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_button_lavender"
+            android:text="Все темы" />
+
+        <Button
+            android:id="@+id/trainingAdditionButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_yellow"
+            android:text="+ Сложение" />
+
+        <Button
+            android:id="@+id/trainingSubtractionButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_blue"
+            android:text="- Вычитание" />
+
+        <Button
+            android:id="@+id/trainingMultiplicationButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_green"
+            android:text="× Умножение" />
+
+        <Button
+            android:id="@+id/trainingDivisionButton"
+            style="@style/MathKidsButton"
+            android:layout_width="match_parent"
+            android:layout_height="78dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_rose"
+            android:text="÷ Деление" />
+    </LinearLayout>
+</ScrollView>
