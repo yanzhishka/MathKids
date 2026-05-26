@@ -1,4 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Math Kids</string>
+    <string name="app_tagline">Считаем, играем, радуемся победам</string>
+
+    <string name="back_button">← Назад</string>
+    <string name="home_button">На главный экран</string>
+    <string name="next_task_button">Следующее задание</string>
+    <string name="next_example_button">Еще пример</string>
+    <string name="next_example_button_alt">Ещё пример</string>
+    <string name="new_round_button">Новый раунд</string>
+    <string name="check_button">Проверить</string>
+    <string name="clear_button">Очистить</string>
+    <string name="hint_button">Подсказка</string>
+    <string name="hide_hint_button">Скрыть подсказку</string>
+
+    <string name="addition_button">+ Сложение</string>
+    <string name="subtraction_button">- Вычитание</string>
+    <string name="multiplication_button">× Умножение</string>
+    <string name="division_button">÷ Деление</string>
+    <string name="training_button">Тренировка</string>
+    <string name="daily_challenge_button">Задание дня</string>
+    <string name="mini_games_button">Мини-игры</string>
+    <string name="advanced_button">Сложные задания</string>
+    <string name="all_topics_button">Все темы</string>
+    <string name="all_advanced_topics_button">Все сложные темы</string>
+    <string name="powers_button">Степени</string>
+    <string name="roots_button">Корни</string>
+    <string name="logarithms_button">Логарифмы</string>
+    <string name="trigonometry_button">Тригонометрия</string>
+
+    <string name="home_stats_format">Уровень %1$d   Очки: %2$d   Серия: %3$d</string>
+    <string name="home_sound_status_format">%1$s · %2$s</string>
+    <string name="sound_enabled">Звук включён</string>
+    <string name="sound_disabled">Звук выключен</string>
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="theme_light">Светлая тема</string>
+
+    <string name="profile_title">Профиль ребёнка</string>
+    <string name="choose_gallery_avatar">Выбрать фото из галереи</string>
+    <string name="remove_gallery_avatar">Убрать фото</string>
+    <string name="name_hint">Имя</string>
+    <string name="sound_switch">Звук</string>
+    <string name="dark_theme_switch">Тёмная тема</string>
+    <string name="progress_title">Прогресс</string>
+    <string name="reset_progress_button">Сбросить прогресс</string>
+    <string name="reset_progress_title">Сбросить прогресс?</string>
+    <string name="reset_progress_message">Очки, серии, статистика и награды начнутся заново.</string>
+    <string name="reset_progress_confirm">Сбросить</string>
+    <string name="reset_progress_cancel">Отмена</string>
+
+    <string name="mini_games_title">Мини-игры</string>
+    <string name="count_game_title_static">Собери число</string>
+    <string name="match_game_title_static">Найди пару</string>
+    <string name="match_game_help">Сначала выбери пример, потом его ответ</string>
+    <string name="advanced_setup_title">Сложные задания</string>
+    <string name="advanced_setup_subtitle">Короткие примеры для детей постарше</string>
+    <string name="training_setup_subtitle">Выбери тему и решай случайные задания</string>
+    <string name="difficulty_title">Сложность</string>
+    <string name="difficulty_description_format">%1$s: %2$s, +%3$d очков за верный ответ</string>
+    <string name="difficulty_easy">Легко</string>
+    <string name="difficulty_medium">Средне</string>
+    <string name="difficulty_hard">Смело</string>
+
+    <string name="daily_completed_status_format">Сегодня выполнено · серия дней: %1$d</string>
+    <string name="daily_bonus_status">Бонус за сегодня: +30 очков</string>
+    <string name="daily_success_title">Задание дня готово!</string>
+    <string name="daily_already_completed">Сегодняшний бонус уже получен. Завтра будет новый пример.</string>
+    <string name="daily_wrong_format">Почти! Верный ответ: %1$d. Загляни ещё раз и попробуй снова.</string>
+
+    <string name="lesson_completed_title">Тема пройдена!</string>
+    <string name="lesson_completed_subtitle">Можно потренироваться еще или выбрать новую тему.</string>
+    <string name="complete_training_button">Потренироваться</string>
+    <string name="complete_topic_button">Завершить тему</string>
+    <string name="task_counter_format">Задание %1$d из %2$d</string>
+    <string name="correct_title">Правильно!</string>
+
+    <string name="training_title_format">Тренировка: %1$s</string>
+    <string name="solved_count_format">Решено: %1$d</string>
+    <string name="difficulty_points_format">%1$s: +%2$d</string>
+    <string name="excellent_title">Отлично!</string>
+    <string name="advanced_counter_format">Решено: %1$d · тема: %2$s</string>
+    <string name="advanced_success_title">Сложный пример решён!</string>
+    <string name="all_advanced_topics_title">Все сложные темы</string>
+
+    <string name="count_game_title_format">Собери число · побед: %1$d</string>
+    <string name="count_target_format">Нужно собрать: %1$d</string>
+    <string name="count_selected_format">Сейчас собрано: %1$d</string>
+    <string name="count_items_empty">Пусто</string>
+    <string name="count_success_title">Собрано!</string>
+    <string name="count_wrong_format">Почти! Нужно собрать ровно %1$d.</string>
+    <string name="add_one_button">+1</string>
+    <string name="add_two_button">+2</string>
+    <string name="remove_one_button">-1</string>
+
+    <string name="match_game_title_format">Найди пару · побед: %1$d</string>
+    <string name="match_round_success_title">Раунд пройден!</string>
+    <string name="match_pair_success_title">Пара найдена!</string>
+    <string name="match_wrong">Не эта пара. Выбери другой ответ.</string>
+
+    <string name="correct_answers_format">Верно\n%1$d</string>
+    <string name="wrong_answers_format">Ошибки\n%1$d</string>
+    <string name="points_format">Очки\n%1$d</string>
+    <string name="level_format">Уровень %1$d: до следующего %2$d очков</string>
+    <string name="streak_format">Текущая серия: %1$d. Лучшая серия: %2$d.</string>
+    <string name="daily_progress_format">Задание дня: серия %1$d дн.</string>
+    <string name="accuracy_format">Точность: %1$d%%</string>
+    <string name="total_answers_format">Всего ответов: %1$d</string>
+    <string name="topic_progress_header">Темы</string>
+    <string name="advanced_topic_progress_header">Сложные темы</string>
+    <string name="topic_progress_line_format">%1$s: верно %2$d, ошибки %3$d</string>
+    <string name="achievements_header">Награды</string>
+    <string name="achievement_unlocked">Открыто</string>
+    <string name="achievement_locked">Скоро</string>
+    <string name="achievement_line_format">%1$s: %2$s - %3$s</string>
+
+    <string name="reward_points_format">%1$s +%2$d очков</string>
+    <string name="reward_streak_bonus_format">Бонус за серию: +%1$d</string>
+    <string name="reward_new_achievement_format">Новая награда: %1$s</string>
+    <string name="wrong_answer_format">Почти! Верный ответ: %1$d</string>
+    <string name="integer_format">%1$d</string>
+
+    <string name="home_avatar_content_description">Аватар ребёнка</string>
+    <string name="profile_avatar_content_description">Фото профиля ребёнка</string>
+    <string name="answer_option_content_description">Вариант ответа: %1$d</string>
+    <string name="match_expression_content_description">Пример: %1$s</string>
+    <string name="match_answer_content_description">Ответ: %1$d</string>
+    <string name="level_progress_content_description">Прогресс уровня: %1$d из 100</string>
+    <string name="accuracy_progress_content_description">Точность: %1$d процентов</string>
 </resources>

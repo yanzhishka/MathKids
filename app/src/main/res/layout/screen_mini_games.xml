@@ -8,7 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:gravity="center_horizontal|center_vertical"
@@ -24,14 +24,14 @@
             android:layout_width="wrap_content"
             android:layout_height="56dp"
             android:background="@drawable/bg_button_soft"
-            android:text="← Назад"
+            android:text="@string/back_button"
             android:textSize="18sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Мини-игры"
+            android:text="@string/mini_games_title"
             android:textColor="@color/ink"
             android:textSize="36sp"
             android:textStyle="bold" />
@@ -43,7 +43,7 @@
             android:layout_height="96dp"
             android:layout_marginTop="24dp"
             android:background="@drawable/bg_button_yellow"
-            android:text="Собери число" />
+            android:text="@string/count_game_title_static" />
 
         <Button
             android:id="@+id/matchGameButton"
@@ -52,6 +52,6 @@
             android:layout_height="96dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_blue"
-            android:text="Найди пару" />
+            android:text="@string/match_game_title_static" />
     </LinearLayout>
 </ScrollView>

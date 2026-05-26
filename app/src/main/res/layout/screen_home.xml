@@ -8,7 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:gravity="center_horizontal|center_vertical"
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="Math Kids"
+            android:text="@string/app_name"
             android:textColor="@color/ink"
             android:textSize="44sp"
             android:textStyle="bold" />
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Считаем, играем, радуемся победам"
+            android:text="@string/app_tagline"
             android:textColor="@color/muted_ink"
             android:textSize="18sp" />
 
@@ -58,6 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_card"
+            android:baselineAligned="false"
             android:clickable="true"
             android:elevation="2dp"
             android:focusable="true"
@@ -75,6 +76,7 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_avatar"
                     android:clipToOutline="true"
+                    android:contentDescription="@string/home_avatar_content_description"
                     android:scaleType="centerCrop"
                     android:visibility="gone" />
 
@@ -135,7 +137,7 @@
                     android:background="@drawable/bg_button_yellow"
                     android:maxLines="2"
                     android:textSize="18sp"
-                    android:text="+ Сложение" />
+                    android:text="@string/addition_button" />
 
                 <Button
                     android:id="@+id/subtractionButton"
@@ -147,7 +149,7 @@
                     android:background="@drawable/bg_button_blue"
                     android:maxLines="2"
                     android:textSize="18sp"
-                    android:text="- Вычитание" />
+                    android:text="@string/subtraction_button" />
             </LinearLayout>
 
             <LinearLayout
@@ -166,7 +168,7 @@
                     android:background="@drawable/bg_button_green"
                     android:maxLines="2"
                     android:textSize="18sp"
-                    android:text="× Умножение" />
+                    android:text="@string/multiplication_button" />
 
                 <Button
                     android:id="@+id/divisionButton"
@@ -178,7 +180,7 @@
                     android:background="@drawable/bg_button_rose"
                     android:maxLines="2"
                     android:textSize="18sp"
-                    android:text="÷ Деление" />
+                    android:text="@string/division_button" />
             </LinearLayout>
 
             <Button
@@ -188,7 +190,7 @@
                 android:layout_height="86dp"
                 android:layout_marginTop="18dp"
                 android:background="@drawable/bg_button_peach"
-                android:text="Тренировка" />
+                android:text="@string/training_button" />
 
             <Button
                 android:id="@+id/dailyChallengeButton"
@@ -197,7 +199,7 @@
                 android:layout_height="86dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_yellow"
-                android:text="Задание дня" />
+                android:text="@string/daily_challenge_button" />
 
             <Button
                 android:id="@+id/miniGamesButton"
@@ -206,7 +208,7 @@
                 android:layout_height="86dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_green"
-                android:text="Мини-игры" />
+                android:text="@string/mini_games_button" />
 
             <Button
                 android:id="@+id/advancedButton"
@@ -215,7 +217,7 @@
                 android:layout_height="86dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_blue"
-                android:text="Сложные задания" />
+                android:text="@string/advanced_button" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

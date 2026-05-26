@@ -8,7 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:gravity="center_horizontal|center_vertical"
@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="56dp"
             android:background="@drawable/bg_button_soft"
-            android:text="← Назад"
+            android:text="@string/back_button"
             android:textSize="18sp" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Собери число"
+            android:text="@string/count_game_title_static"
             android:textColor="@color/ink"
             android:textSize="34sp"
             android:textStyle="bold" />
@@ -89,7 +89,7 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_green"
-                    android:text="+1" />
+                    android:text="@string/add_one_button" />
 
                 <Button
                     android:id="@+id/addTwoButton"
@@ -100,7 +100,7 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_blue"
-                    android:text="+2" />
+                    android:text="@string/add_two_button" />
 
                 <Button
                     android:id="@+id/removeOneButton"
@@ -110,7 +110,7 @@
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_rose"
-                    android:text="-1" />
+                    android:text="@string/remove_one_button" />
             </LinearLayout>
 
             <TextView
@@ -132,7 +132,7 @@
                 android:layout_height="72dp"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_button_yellow"
-                android:text="Проверить" />
+                android:text="@string/check_button" />
 
             <Button
                 android:id="@+id/clearButton"
@@ -141,7 +141,7 @@
                 android:layout_height="64dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_button_soft"
-                android:text="Очистить"
+                android:text="@string/clear_button"
                 android:textSize="18sp" />
         </LinearLayout>
     </LinearLayout>

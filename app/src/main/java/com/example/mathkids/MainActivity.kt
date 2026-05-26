@@ -1,14 +1,10 @@
 package com.example.mathkids
 
-import android.animation.ObjectAnimator
-import android.animation.PropertyValuesHolder
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Gravity
-import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -16,16 +12,16 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
-import android.widget.Switch
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.annotation.DrawableRes
 import androidx.annotation.IdRes
 import androidx.annotation.LayoutRes
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.widget.SwitchCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -37,10 +33,15 @@ class MainActivity : AppCompatActivity() {
 
     // Короткие системные тоны легче поддерживать, чем набор аудиофайлов.
     private val soundPlayer = SoundPlayer()
+    private val effects by lazy {
+        FeedbackEffects(
+            context = this,
+            screenContainer = { screenContainer },
+            soundPlayer = soundPlayer,
+            soundEnabled = { soundEnabled }
+        )
+    }
 
-    // StateFlow может перерисовать тот же ответ; ключи защищают от дубля звука.
-    private var lastAnswerAnimationKey: String? = null
-    private var lastFeedbackAnimationKey: String? = null
     private var soundEnabled = true
     private var appliedNightMode = AppCompatDelegate.MODE_NIGHT_UNSPECIFIED
     private var profileDraftName = ""
@@ -104,13 +105,16 @@ class MainActivity : AppCompatActivity() {
         val view = inflateScreen(R.layout.screen_home)
 
         view.find<TextView>(R.id.homeStatsText).text =
-            "Уровень ${stats.level}   Очки: ${stats.points}   Серия: ${stats.currentStreak}"
+            getString(R.string.home_stats_format, stats.level, stats.points, stats.currentStreak)
         updateHomeAvatar(view, profile)
         view.find<TextView>(R.id.homeProfileNameText).text = profile.name
-        view.find<TextView>(R.id.homeSoundText).text =
-            "${if (profile.soundEnabled) "Звук включён" else "Звук выключен"} · ${if (profile.darkThemeEnabled) "Тёмная тема" else "Светлая тема"}"
+        view.find<TextView>(R.id.homeSoundText).text = getString(
+            R.string.home_sound_status_format,
+            getString(if (profile.soundEnabled) R.string.sound_enabled else R.string.sound_disabled),
+            getString(if (profile.darkThemeEnabled) R.string.theme_dark else R.string.theme_light)
+        )
         view.find<View>(R.id.homeProfileCard).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.openProfile()
         }
 
@@ -130,15 +134,15 @@ class MainActivity : AppCompatActivity() {
             viewModel.openTrainingSetup()
         }
         view.find<Button>(R.id.dailyChallengeButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.openDailyChallenge()
         }
         view.find<Button>(R.id.miniGamesButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.openMiniGames()
         }
         view.find<Button>(R.id.advancedButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.openAdvancedSetup()
         }
     }
@@ -146,8 +150,8 @@ class MainActivity : AppCompatActivity() {
     private fun renderProfile(profile: ChildProfile, stats: ProgressStats) {
         val view = inflateScreen(R.layout.screen_profile)
         val nameEditText = view.find<EditText>(R.id.nameEditText)
-        val soundSwitch = view.find<Switch>(R.id.soundSwitch)
-        val darkThemeSwitch = view.find<Switch>(R.id.darkThemeSwitch)
+        val soundSwitch = view.find<SwitchCompat>(R.id.soundSwitch)
+        val darkThemeSwitch = view.find<SwitchCompat>(R.id.darkThemeSwitch)
         profileDraftName = profile.name
         profileDraftAvatarImageUri = profile.avatarImageUri
         profileDraftDarkThemeEnabled = profile.darkThemeEnabled
@@ -188,11 +192,11 @@ class MainActivity : AppCompatActivity() {
             saveProfileDraft(refreshState = true)
         }
         view.find<Button>(R.id.galleryAvatarButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             avatarPicker.launch(arrayOf("image/*"))
         }
         view.find<Button>(R.id.removeGalleryAvatarButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             profileDraftAvatarImageUri = null
             updateProfileControls()
             saveProfileDraft(refreshState = false)
@@ -204,11 +208,11 @@ class MainActivity : AppCompatActivity() {
         val view = inflateScreen(R.layout.screen_mini_games)
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openHome() }
         view.find<Button>(R.id.countGameButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startCountGame()
         }
         view.find<Button>(R.id.matchGameButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startMatchGame()
         }
     }
@@ -217,23 +221,23 @@ class MainActivity : AppCompatActivity() {
         val view = inflateScreen(R.layout.screen_advanced_setup)
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openHome() }
         view.find<Button>(R.id.advancedAllButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startAdvancedTraining(null)
         }
         view.find<Button>(R.id.powersButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startAdvancedTraining(AdvancedTopic.POWERS)
         }
         view.find<Button>(R.id.rootsButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startAdvancedTraining(AdvancedTopic.ROOTS)
         }
         view.find<Button>(R.id.logarithmsButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startAdvancedTraining(AdvancedTopic.LOGARITHMS)
         }
         view.find<Button>(R.id.trigonometryButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.startAdvancedTraining(AdvancedTopic.TRIGONOMETRY)
         }
     }
@@ -243,7 +247,12 @@ class MainActivity : AppCompatActivity() {
 
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openHome() }
         view.find<TextView>(R.id.difficultyDescriptionText).text =
-            "${screen.difficulty.title}: ${screen.difficulty.description}, +${screen.difficulty.pointsForCorrectAnswer} очков за верный ответ"
+            getString(
+                R.string.difficulty_description_format,
+                screen.difficulty.title,
+                screen.difficulty.description,
+                screen.difficulty.pointsForCorrectAnswer
+            )
 
         bindDifficultyButton(view, R.id.difficultyEasyButton, screen.difficulty, Difficulty.EASY)
         bindDifficultyButton(view, R.id.difficultyMediumButton, screen.difficulty, Difficulty.MEDIUM)
@@ -274,9 +283,9 @@ class MainActivity : AppCompatActivity() {
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openHome() }
         view.find<TextView>(R.id.dailyStatusText).text =
             if (screen.completedToday) {
-                "Сегодня выполнено · серия дней: ${stats.dailyStreak}"
+                getString(R.string.daily_completed_status_format, stats.dailyStreak)
             } else {
-                "Бонус за сегодня: +30 очков"
+                getString(R.string.daily_bonus_status)
             }
         view.find<TextView>(R.id.problemStory).text = problem.story
         view.find<TextView>(R.id.problemExpression).text = problem.expression
@@ -294,8 +303,9 @@ class MainActivity : AppCompatActivity() {
             selectedAnswer = screen.selectedAnswer,
             feedback = screen.feedback,
             completedToday = screen.completedToday,
-            successText = rewardText(
-                "Задание дня готово!",
+            successText = UiTextFormatter.rewardText(
+                this,
+                getString(R.string.daily_success_title),
                 screen.pointsEarned,
                 0,
                 screen.unlockedAchievements
@@ -324,7 +334,7 @@ class MainActivity : AppCompatActivity() {
             view.find<Button>(R.id.completeHomeButton).setOnClickListener {
                 viewModel.openHome()
             }
-            animatePop(completeGroup)
+            effects.animatePop(completeGroup)
             return
         }
 
@@ -333,7 +343,7 @@ class MainActivity : AppCompatActivity() {
 
         val problem = screen.currentProblem
         view.find<TextView>(R.id.taskCounter).text =
-            "Задание ${screen.taskNumber} из ${screen.taskCount}"
+            getString(R.string.task_counter_format, screen.taskNumber, screen.taskCount)
         view.find<TextView>(R.id.problemStory).text = problem.story
         view.find<TextView>(R.id.problemExpression).text = problem.expression
         bindHint(view, problem, screen.hintVisible)
@@ -350,8 +360,18 @@ class MainActivity : AppCompatActivity() {
             problem = problem,
             selectedAnswer = screen.selectedAnswer,
             feedback = screen.feedback,
-            successText = rewardText("Правильно!", screen.pointsEarned, screen.streakBonus, screen.unlockedAchievements),
-            nextText = if (screen.taskNumber == screen.taskCount) "Завершить тему" else "Следующее задание"
+            successText = UiTextFormatter.rewardText(
+                this,
+                getString(R.string.correct_title),
+                screen.pointsEarned,
+                screen.streakBonus,
+                screen.unlockedAchievements
+            ),
+            nextText = if (screen.taskNumber == screen.taskCount) {
+                getString(R.string.complete_topic_button)
+            } else {
+                getString(R.string.next_task_button)
+            }
         ) {
             viewModel.nextLessonTask()
         }
@@ -360,15 +380,15 @@ class MainActivity : AppCompatActivity() {
     private fun renderTraining(screen: Screen.Training, stats: ProgressStats) {
         val view = inflateScreen(R.layout.screen_training)
         val problem = screen.problem
-        val title = screen.operation?.title ?: "Все темы"
+        val title = screen.operation?.title ?: getString(R.string.all_topics_button)
 
         view.find<Button>(R.id.backButton).setOnClickListener {
             viewModel.openTrainingSetup()
         }
-        view.find<TextView>(R.id.trainingTitle).text = "Тренировка: $title"
-        view.find<TextView>(R.id.trainingCounter).text = "Решено: ${screen.answeredCount}"
+        view.find<TextView>(R.id.trainingTitle).text = getString(R.string.training_title_format, title)
+        view.find<TextView>(R.id.trainingCounter).text = getString(R.string.solved_count_format, screen.answeredCount)
         view.find<TextView>(R.id.trainingPoints).text =
-            "${screen.difficulty.title}: +${screen.difficulty.pointsForCorrectAnswer}"
+            getString(R.string.difficulty_points_format, screen.difficulty.title, screen.difficulty.pointsForCorrectAnswer)
         view.find<TextView>(R.id.problemStory).text = problem.story
         view.find<TextView>(R.id.problemExpression).text = problem.expression
         bindHint(view, problem, screen.hintVisible)
@@ -385,8 +405,14 @@ class MainActivity : AppCompatActivity() {
             problem = problem,
             selectedAnswer = screen.selectedAnswer,
             feedback = screen.feedback,
-            successText = rewardText("Отлично!", screen.pointsEarned, screen.streakBonus, screen.unlockedAchievements),
-            nextText = "Еще пример"
+            successText = UiTextFormatter.rewardText(
+                this,
+                getString(R.string.excellent_title),
+                screen.pointsEarned,
+                screen.streakBonus,
+                screen.unlockedAchievements
+            ),
+            nextText = getString(R.string.next_example_button)
         ) {
             viewModel.nextTrainingProblem()
         }
@@ -395,14 +421,14 @@ class MainActivity : AppCompatActivity() {
     private fun renderAdvancedTraining(screen: Screen.AdvancedTraining) {
         val view = inflateScreen(R.layout.screen_advanced_training)
         val problem = screen.problem
-        val title = screen.topic?.title ?: "Все сложные темы"
+        val title = screen.topic?.title ?: getString(R.string.all_advanced_topics_title)
 
         view.find<Button>(R.id.backButton).setOnClickListener {
             viewModel.openAdvancedSetup()
         }
         view.find<TextView>(R.id.advancedTitle).text = title
         view.find<TextView>(R.id.advancedCounter).text =
-            "Решено: ${screen.answeredCount} · тема: ${problem.topic.title}"
+            getString(R.string.advanced_counter_format, screen.answeredCount, problem.topic.title)
         view.find<TextView>(R.id.problemStory).text = problem.story
         view.find<TextView>(R.id.problemExpression).text = problem.expression
         val hintText = view.find<TextView>(R.id.hintText)
@@ -425,8 +451,9 @@ class MainActivity : AppCompatActivity() {
             problem = problem,
             selectedAnswer = screen.selectedAnswer,
             feedback = screen.feedback,
-            successText = rewardText(
-                "Сложный пример решён!",
+            successText = UiTextFormatter.rewardText(
+                this,
+                getString(R.string.advanced_success_title),
                 screen.pointsEarned,
                 0,
                 screen.unlockedAchievements
@@ -435,26 +462,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindProgress(root: View, stats: ProgressStats) {
-        root.find<TextView>(R.id.correctAnswersText).text = "Верно\n${stats.correctAnswers}"
-        root.find<TextView>(R.id.wrongAnswersText).text = "Ошибки\n${stats.wrongAnswers}"
-        root.find<TextView>(R.id.pointsText).text = "Очки\n${stats.points}"
+        root.find<TextView>(R.id.correctAnswersText).text = getString(R.string.correct_answers_format, stats.correctAnswers)
+        root.find<TextView>(R.id.wrongAnswersText).text = getString(R.string.wrong_answers_format, stats.wrongAnswers)
+        root.find<TextView>(R.id.pointsText).text = getString(R.string.points_format, stats.points)
         root.find<TextView>(R.id.levelText).text =
-            "Уровень ${stats.level}: до следующего ${stats.pointsToNextLevel} очков"
-        root.find<ProgressBar>(R.id.levelProgress).progress = stats.levelProgress
+            getString(R.string.level_format, stats.level, stats.pointsToNextLevel)
+        root.find<ProgressBar>(R.id.levelProgress).apply {
+            progress = stats.levelProgress
+            contentDescription = getString(R.string.level_progress_content_description, stats.levelProgress)
+        }
         root.find<TextView>(R.id.streakText).text =
-            "Текущая серия: ${stats.currentStreak}. Лучшая серия: ${stats.bestStreak}."
+            getString(R.string.streak_format, stats.currentStreak, stats.bestStreak)
         root.find<TextView>(R.id.dailyProgressText).text =
-            "Задание дня: серия ${stats.dailyStreak} дн."
-        root.find<TextView>(R.id.accuracyText).text = "Точность: ${stats.accuracy}%"
-        root.find<ProgressBar>(R.id.accuracyProgress).progress = stats.accuracy
+            getString(R.string.daily_progress_format, stats.dailyStreak)
+        root.find<TextView>(R.id.accuracyText).text = getString(R.string.accuracy_format, stats.accuracy)
+        root.find<ProgressBar>(R.id.accuracyProgress).apply {
+            progress = stats.accuracy
+            contentDescription = getString(R.string.accuracy_progress_content_description, stats.accuracy)
+        }
         root.find<TextView>(R.id.totalAnswersText).text =
-            "Всего ответов: ${stats.totalAnswers}"
-        root.find<TextView>(R.id.topicProgressText).text = topicProgressText(stats)
-        root.findViewById<TextView>(R.id.advancedProgressText)?.text = advancedTopicProgressText(stats)
-        root.find<TextView>(R.id.achievementsText).text = achievementsText(stats)
+            getString(R.string.total_answers_format, stats.totalAnswers)
+        root.find<TextView>(R.id.topicProgressText).text = UiTextFormatter.topicProgressText(this, stats)
+        root.findViewById<TextView>(R.id.advancedProgressText)?.text =
+            UiTextFormatter.advancedTopicProgressText(this, stats)
+        root.find<TextView>(R.id.achievementsText).text = UiTextFormatter.achievementsText(this, stats)
 
         root.find<Button>(R.id.resetProgressButton).setOnClickListener {
-            viewModel.resetProgress()
+            confirmResetProgress()
         }
     }
 
@@ -464,36 +498,36 @@ class MainActivity : AppCompatActivity() {
 
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openMiniGames() }
         view.find<TextView>(R.id.countGameTitle).text =
-            "Собери число · побед: ${game.roundsWon}"
+            getString(R.string.count_game_title_format, game.roundsWon)
         view.find<TextView>(R.id.countTargetText).text =
-            "Нужно собрать: ${game.target}"
-        view.find<TextView>(R.id.countItemsText).text = countItemsText(game.selectedCount)
+            getString(R.string.count_target_format, game.target)
+        view.find<TextView>(R.id.countItemsText).text = UiTextFormatter.countItemsText(this, game.selectedCount)
         view.find<TextView>(R.id.countSelectedText).text =
-            "Сейчас собрано: ${game.selectedCount}"
+            getString(R.string.count_selected_format, game.selectedCount)
 
         view.find<Button>(R.id.addOneButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.addCountItems(1)
         }
         view.find<Button>(R.id.addTwoButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.addCountItems(2)
         }
         view.find<Button>(R.id.removeOneButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.addCountItems(-1)
         }
         view.find<Button>(R.id.clearButton).setOnClickListener {
-            playTap()
+            effects.playTap()
             viewModel.clearCountItems()
         }
 
         val checkButton = view.find<Button>(R.id.checkButton)
         if (game.feedback == null) {
-            checkButton.text = "Проверить"
+            checkButton.text = getString(R.string.check_button)
             checkButton.setOnClickListener { viewModel.checkCountGame() }
         } else {
-            checkButton.text = "Новый раунд"
+            checkButton.text = getString(R.string.new_round_button)
             checkButton.setOnClickListener { viewModel.nextCountGameRound() }
         }
 
@@ -501,8 +535,14 @@ class MainActivity : AppCompatActivity() {
             root = view,
             key = "count-${game.target}-${game.selectedCount}-${game.feedback}-${game.roundsWon}",
             feedback = game.feedback,
-            successText = rewardText("Собрано!", game.pointsEarned, 0, game.unlockedAchievements),
-            wrongText = "Почти! Нужно собрать ровно ${game.target}."
+            successText = UiTextFormatter.rewardText(
+                this,
+                getString(R.string.count_success_title),
+                game.pointsEarned,
+                0,
+                game.unlockedAchievements
+            ),
+            wrongText = getString(R.string.count_wrong_format, game.target)
         )
     }
 
@@ -522,7 +562,7 @@ class MainActivity : AppCompatActivity() {
 
         view.find<Button>(R.id.backButton).setOnClickListener { viewModel.openMiniGames() }
         view.find<TextView>(R.id.matchGameTitle).text =
-            "Найди пару · побед: ${game.roundsWon}"
+            getString(R.string.match_game_title_format, game.roundsWon)
 
         // Левая колонка выбирает пример, правая колонка проверяет ответ.
         expressionButtons.zip(game.pairs).forEach { (button, pair) ->
@@ -537,13 +577,15 @@ class MainActivity : AppCompatActivity() {
                 }
             )
             button.setOnClickListener {
-                playTap()
+                effects.playTap()
                 viewModel.selectMatchExpression(pair.id)
             }
+            button.contentDescription = getString(R.string.match_expression_content_description, pair.expression)
         }
 
         answerButtons.zip(game.answerOptions).forEach { (button, answer) ->
-            button.text = answer.toString()
+            button.text = getString(R.string.integer_format, answer)
+            button.contentDescription = getString(R.string.match_answer_content_description, answer)
             button.isEnabled = !game.completed
             button.alpha = if (answer in game.matchedPairIds.mapNotNull { id ->
                     game.pairs.firstOrNull { it.id == id }?.answer
@@ -563,11 +605,23 @@ class MainActivity : AppCompatActivity() {
             key = "match-${game.selectedExpressionId}-${game.feedback}-${game.matchedPairIds.size}-${game.roundsWon}",
             feedback = game.feedback,
             successText = if (game.completed) {
-                rewardText("Раунд пройден!", game.pointsEarned, 0, game.unlockedAchievements)
+                UiTextFormatter.rewardText(
+                    this,
+                    getString(R.string.match_round_success_title),
+                    game.pointsEarned,
+                    0,
+                    game.unlockedAchievements
+                )
             } else {
-                rewardText("Пара найдена!", game.pointsEarned, 0, game.unlockedAchievements)
+                UiTextFormatter.rewardText(
+                    this,
+                    getString(R.string.match_pair_success_title),
+                    game.pointsEarned,
+                    0,
+                    game.unlockedAchievements
+                )
             },
-            wrongText = "Не эта пара. Выбери другой ответ."
+            wrongText = getString(R.string.match_wrong)
         )
     }
 
@@ -615,8 +669,15 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        runCatching {
+        val loaded = runCatching {
             imageView.setImageURI(Uri.parse(imageUri))
+        }.isSuccess
+        if (!loaded || imageView.drawable == null) {
+            imageView.visibility = View.GONE
+            imageView.setImageDrawable(null)
+            textView.visibility = View.VISIBLE
+            textView.text = avatarInitial(name)
+            return
         }
         imageView.visibility = View.VISIBLE
         textView.visibility = View.GONE
@@ -649,13 +710,13 @@ class MainActivity : AppCompatActivity() {
         val hintButton = root.find<Button>(R.id.hintButton)
         val hintText = root.find<TextView>(R.id.hintText)
 
-        hintButton.text = if (hintVisible) "Скрыть подсказку" else "Подсказка"
+        hintButton.text = getString(if (hintVisible) R.string.hide_hint_button else R.string.hint_button)
         hintButton.setOnClickListener { viewModel.toggleHint() }
         hintText.text = problem.hint
         hintText.visibility = if (hintVisible) View.VISIBLE else View.GONE
 
         if (hintVisible) {
-            animatePop(hintText)
+            effects.animatePop(hintText)
         }
     }
 
@@ -668,22 +729,18 @@ class MainActivity : AppCompatActivity() {
         // Один биндинг обслуживает уроки и тренировку с вариантами ответа.
         val buttons = answerButtons(root)
         buttons.zip(problem.options).forEach { (button, option) ->
-            button.text = option.toString()
+            button.text = getString(R.string.integer_format, option)
+            button.contentDescription = getString(R.string.answer_option_content_description, option)
             button.isEnabled = feedback == null
-            button.alpha = answerAlpha(option, problem, selectedAnswer, feedback)
-            button.setBackgroundResource(answerBackground(option, problem, selectedAnswer, feedback))
+            button.alpha = AnswerButtonStyle.alpha(option, problem.answer, selectedAnswer, feedback)
+            button.setBackgroundResource(
+                AnswerButtonStyle.background(option, problem.answer, selectedAnswer, feedback)
+            )
             button.setOnClickListener { viewModel.answer(option) }
 
             if (feedback != null && selectedAnswer == option) {
                 val key = "${problem.hashCode()}-$selectedAnswer-$feedback-answer"
-                if (lastAnswerAnimationKey != key) {
-                    lastAnswerAnimationKey = key
-                    if (feedback) animatePop(button) else animateShake(button)
-                    if (feedback) playCorrect() else playWrong()
-                    button.performHapticFeedback(
-                        if (feedback) HapticFeedbackConstants.VIRTUAL_KEY else HapticFeedbackConstants.LONG_PRESS
-                    )
-                }
+                effects.animateAnswer(key, button, feedback)
             }
         }
     }
@@ -695,22 +752,18 @@ class MainActivity : AppCompatActivity() {
         feedback: Boolean?
     ) {
         answerButtons(root).zip(problem.options).forEach { (button, option) ->
-            button.text = option.toString()
+            button.text = getString(R.string.integer_format, option)
+            button.contentDescription = getString(R.string.answer_option_content_description, option)
             button.isEnabled = feedback == null
-            button.alpha = advancedAnswerAlpha(option, problem, selectedAnswer, feedback)
-            button.setBackgroundResource(advancedAnswerBackground(option, problem, selectedAnswer, feedback))
+            button.alpha = AnswerButtonStyle.alpha(option, problem.answer, selectedAnswer, feedback)
+            button.setBackgroundResource(
+                AnswerButtonStyle.background(option, problem.answer, selectedAnswer, feedback)
+            )
             button.setOnClickListener { viewModel.answer(option) }
 
             if (feedback != null && selectedAnswer == option) {
                 val key = "advanced-${problem.expression}-$selectedAnswer-$feedback"
-                if (lastAnswerAnimationKey != key) {
-                    lastAnswerAnimationKey = key
-                    if (feedback) animatePop(button) else animateShake(button)
-                    if (feedback) playCorrect() else playWrong()
-                    button.performHapticFeedback(
-                        if (feedback) HapticFeedbackConstants.VIRTUAL_KEY else HapticFeedbackConstants.LONG_PRESS
-                    )
-                }
+                effects.animateAnswer(key, button, feedback)
             }
         }
     }
@@ -737,7 +790,7 @@ class MainActivity : AppCompatActivity() {
         feedbackText.text = if (feedback) {
             successText
         } else {
-            "Почти! Верный ответ: ${problem.answer}"
+            getString(R.string.wrong_answer_format, problem.answer)
         }
         feedbackText.setBackgroundResource(
             if (feedback) R.drawable.bg_feedback_correct else R.drawable.bg_feedback_wrong
@@ -748,15 +801,12 @@ class MainActivity : AppCompatActivity() {
         nextButton.setOnClickListener { onNext() }
 
         val key = "${problem.hashCode()}-$selectedAnswer-$feedback-feedback"
-        if (lastFeedbackAnimationKey != key) {
-            lastFeedbackAnimationKey = key
-            if (feedback) {
-                animatePop(feedbackText)
-                showFloatingReward(successText.lineSequence().first())
-            } else {
-                animateShake(feedbackText)
-            }
-        }
+        effects.animateFeedback(
+            key = key,
+            view = feedbackText,
+            isCorrect = feedback,
+            floatingText = if (feedback) successText.lineSequence().first() else null
+        )
     }
 
     private fun bindMiniGameFeedback(
@@ -778,17 +828,13 @@ class MainActivity : AppCompatActivity() {
             if (feedback) R.drawable.bg_feedback_correct else R.drawable.bg_feedback_wrong
         )
 
-        if (lastFeedbackAnimationKey != key) {
-            lastFeedbackAnimationKey = key
-            if (feedback) {
-                playCorrect()
-                animatePop(feedbackText)
-                showFloatingReward(successText.lineSequence().first())
-            } else {
-                playWrong()
-                animateShake(feedbackText)
-            }
-        }
+        effects.animateFeedback(
+            key = key,
+            view = feedbackText,
+            isCorrect = feedback,
+            floatingText = if (feedback) successText.lineSequence().first() else null,
+            playSound = true
+        )
     }
 
     private fun bindAdvancedFeedback(
@@ -811,7 +857,7 @@ class MainActivity : AppCompatActivity() {
         feedbackText.text = if (feedback) {
             successText
         } else {
-            "Почти! Верный ответ: ${problem.answer}"
+            getString(R.string.wrong_answer_format, problem.answer)
         }
         feedbackText.setBackgroundResource(
             if (feedback) R.drawable.bg_feedback_correct else R.drawable.bg_feedback_wrong
@@ -820,15 +866,12 @@ class MainActivity : AppCompatActivity() {
         nextButton.setOnClickListener { viewModel.nextAdvancedProblem() }
 
         val key = "advanced-feedback-${problem.expression}-$selectedAnswer-$feedback"
-        if (lastFeedbackAnimationKey != key) {
-            lastFeedbackAnimationKey = key
-            if (feedback) {
-                animatePop(feedbackText)
-                showFloatingReward(successText.lineSequence().first())
-            } else {
-                animateShake(feedbackText)
-            }
-        }
+        effects.animateFeedback(
+            key = key,
+            view = feedbackText,
+            isCorrect = feedback,
+            floatingText = if (feedback) successText.lineSequence().first() else null
+        )
     }
 
     private fun bindDailyFeedback(
@@ -845,7 +888,7 @@ class MainActivity : AppCompatActivity() {
         when {
             completedToday && feedback == null -> {
                 feedbackText.visibility = View.VISIBLE
-                feedbackText.text = "Сегодняшний бонус уже получен. Завтра будет новый пример."
+                feedbackText.text = getString(R.string.daily_already_completed)
                 feedbackText.setBackgroundResource(R.drawable.bg_feedback_correct)
                 homeButton.visibility = View.VISIBLE
             }
@@ -854,7 +897,7 @@ class MainActivity : AppCompatActivity() {
                 feedbackText.text = if (feedback) {
                     successText
                 } else {
-                    "Почти! Верный ответ: ${problem.answer}. Загляни ещё раз и попробуй снова."
+                    getString(R.string.daily_wrong_format, problem.answer)
                 }
                 feedbackText.setBackgroundResource(
                     if (feedback) R.drawable.bg_feedback_correct else R.drawable.bg_feedback_wrong
@@ -862,15 +905,12 @@ class MainActivity : AppCompatActivity() {
                 homeButton.visibility = View.VISIBLE
 
                 val key = "daily-${problem.hashCode()}-$selectedAnswer-$feedback"
-                if (lastFeedbackAnimationKey != key) {
-                    lastFeedbackAnimationKey = key
-                    if (feedback) {
-                        animatePop(feedbackText)
-                        showFloatingReward(successText.lineSequence().first())
-                    } else {
-                        animateShake(feedbackText)
-                    }
-                }
+                effects.animateFeedback(
+                    key = key,
+                    view = feedbackText,
+                    isCorrect = feedback,
+                    floatingText = if (feedback) successText.lineSequence().first() else null
+                )
             }
             else -> {
                 feedbackText.visibility = View.GONE
@@ -879,53 +919,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         homeButton.setOnClickListener { viewModel.openHome() }
-    }
-
-    private fun countItemsText(count: Int): String {
-        if (count == 0) return "Пусто"
-        return buildString {
-            repeat(count) {
-                append("● ")
-            }
-        }.trim()
-    }
-
-    private fun rewardText(
-        title: String,
-        pointsEarned: Int,
-        streakBonus: Int,
-        achievements: List<Achievement>
-    ): String {
-        val parts = mutableListOf("$title +$pointsEarned очков")
-        if (streakBonus > 0) {
-            parts += "Бонус за серию: +$streakBonus"
-        }
-        if (achievements.isNotEmpty()) {
-            parts += "Новая награда: ${achievements.joinToString { it.title }}"
-        }
-        return parts.joinToString(separator = "\n")
-    }
-
-    private fun topicProgressText(stats: ProgressStats): String {
-        val lines = MathOperation.entries.map { operation ->
-            "${operation.title}: верно ${stats.correctFor(operation)}, ошибки ${stats.wrongFor(operation)}"
-        }
-        return "Темы\n${lines.joinToString(separator = "\n")}"
-    }
-
-    private fun advancedTopicProgressText(stats: ProgressStats): String {
-        val lines = AdvancedTopic.entries.map { topic ->
-            "${topic.title}: верно ${stats.correctFor(topic)}, ошибки ${stats.wrongFor(topic)}"
-        }
-        return "Сложные темы\n${lines.joinToString(separator = "\n")}"
-    }
-
-    private fun achievementsText(stats: ProgressStats): String {
-        val lines = Achievement.entries.map { achievement ->
-            val mark = if (achievement.isUnlocked(stats)) "Открыто" else "Скоро"
-            "$mark: ${achievement.title} - ${achievement.description}"
-        }
-        return "Награды\n${lines.joinToString(separator = "\n")}"
     }
 
     private fun answerButtons(root: View): List<Button> {
@@ -937,117 +930,15 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    @DrawableRes
-    private fun answerBackground(
-        option: Int,
-        problem: Problem,
-        selectedAnswer: Int?,
-        feedback: Boolean?
-    ): Int {
-        return when {
-            feedback == null -> R.drawable.bg_answer_default
-            option == problem.answer -> R.drawable.bg_answer_correct
-            option == selectedAnswer -> R.drawable.bg_answer_wrong
-            else -> R.drawable.bg_answer_default
-        }
-    }
-
-    private fun answerAlpha(
-        option: Int,
-        problem: Problem,
-        selectedAnswer: Int?,
-        feedback: Boolean?
-    ): Float {
-        return if (feedback != null && option != problem.answer && option != selectedAnswer) {
-            0.55f
-        } else {
-            1f
-        }
-    }
-
-    @DrawableRes
-    private fun advancedAnswerBackground(
-        option: Int,
-        problem: AdvancedProblem,
-        selectedAnswer: Int?,
-        feedback: Boolean?
-    ): Int {
-        return when {
-            feedback == null -> R.drawable.bg_answer_default
-            option == problem.answer -> R.drawable.bg_answer_correct
-            option == selectedAnswer -> R.drawable.bg_answer_wrong
-            else -> R.drawable.bg_answer_default
-        }
-    }
-
-    private fun advancedAnswerAlpha(
-        option: Int,
-        problem: AdvancedProblem,
-        selectedAnswer: Int?,
-        feedback: Boolean?
-    ): Float {
-        return if (feedback != null && option != problem.answer && option != selectedAnswer) {
-            0.55f
-        } else {
-            1f
-        }
-    }
-
-    private fun animatePop(view: View) {
-        val scaleX = PropertyValuesHolder.ofFloat("scaleX", 1f, 1.08f, 1f)
-        val scaleY = PropertyValuesHolder.ofFloat("scaleY", 1f, 1.08f, 1f)
-        ObjectAnimator.ofPropertyValuesHolder(view, scaleX, scaleY).apply {
-            duration = 260L
-            start()
-        }
-    }
-
-    private fun animateShake(view: View) {
-        ObjectAnimator.ofFloat(view, "translationX", 0f, -16f, 16f, -10f, 10f, 0f).apply {
-            duration = 320L
-            start()
-        }
-    }
-
-    private fun showFloatingReward(text: String) {
-        val rewardView = TextView(this).apply {
-            this.text = text
-            setTextColor(getColor(R.color.ink))
-            textSize = 20f
-            gravity = Gravity.CENTER
-            setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setBackgroundResource(R.drawable.bg_feedback_correct)
-            setPadding(24, 14, 24, 14)
-            alpha = 0f
-        }
-        val params = FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.WRAP_CONTENT,
-            FrameLayout.LayoutParams.WRAP_CONTENT,
-            Gravity.TOP or Gravity.CENTER_HORIZONTAL
-        ).apply {
-            topMargin = 72
-        }
-        screenContainer.addView(rewardView, params)
-
-        val fade = PropertyValuesHolder.ofFloat("alpha", 0f, 1f, 0f)
-        val move = PropertyValuesHolder.ofFloat("translationY", 0f, -42f)
-        ObjectAnimator.ofPropertyValuesHolder(rewardView, fade, move).apply {
-            duration = 900L
-            start()
-        }
-        rewardView.postDelayed({ screenContainer.removeView(rewardView) }, 950L)
-    }
-
-    private fun playTap() {
-        if (soundEnabled) soundPlayer.tap()
-    }
-
-    private fun playCorrect() {
-        if (soundEnabled) soundPlayer.correct()
-    }
-
-    private fun playWrong() {
-        if (soundEnabled) soundPlayer.wrong()
+    private fun confirmResetProgress() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.reset_progress_title)
+            .setMessage(R.string.reset_progress_message)
+            .setNegativeButton(R.string.reset_progress_cancel, null)
+            .setPositiveButton(R.string.reset_progress_confirm) { _, _ ->
+                viewModel.resetProgress()
+            }
+            .show()
     }
 
     private fun applyNightMode(darkThemeEnabled: Boolean): Boolean {

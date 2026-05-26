@@ -8,7 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:gravity="center_horizontal|center_vertical"
@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="56dp"
             android:background="@drawable/bg_button_soft"
-            android:text="← Назад"
+            android:text="@string/back_button"
             android:textSize="18sp" />
 
         <TextView
@@ -111,7 +111,7 @@
                 android:layout_height="58dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_soft"
-                android:text="Подсказка"
+                android:text="@string/hint_button"
                 android:textSize="18sp" />
 
             <TextView
@@ -202,7 +202,7 @@
                 android:layout_height="72dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_button_green"
-                android:text="Следующее задание"
+                android:text="@string/next_task_button"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -222,7 +222,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Тема пройдена!"
+                android:text="@string/lesson_completed_title"
                 android:textColor="@color/ink"
                 android:textSize="30sp"
                 android:textStyle="bold" />
@@ -232,7 +232,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Можно потренироваться еще или выбрать новую тему."
+                android:text="@string/lesson_completed_subtitle"
                 android:textColor="@color/muted_ink"
                 android:textSize="18sp" />
 
@@ -243,7 +243,7 @@
                 android:layout_height="72dp"
                 android:layout_marginTop="22dp"
                 android:background="@drawable/bg_button_peach"
-                android:text="Потренироваться" />
+                android:text="@string/complete_training_button" />
 
             <Button
                 android:id="@+id/completeHomeButton"
@@ -252,7 +252,7 @@
                 android:layout_height="68dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_button_soft"
-                android:text="На главный экран" />
+                android:text="@string/home_button" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
